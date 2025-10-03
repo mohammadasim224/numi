@@ -1,193 +1,195 @@
-Natural Language Calculator Web App Development Plan
-Based on your Numi research, here's a comprehensive plan to create a similar web-based natural language calculator:
+# 🧮 Natural Language Calculator
 
-🎯 Project Overview
-Goal: Create a web-based natural language calculator that processes mathematical expressions, unit conversions, currency calculations, and date operations using intuitive natural language input.
+A modern web-based calculator that understands natural language input. Calculate with words, convert units, perform date operations, and more!
 
-Key Differentiators from Numi:
+![Natural Language Calculator](https://img.shields.io/badge/React-18.2-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5.2-blue) ![Vite](https://img.shields.io/badge/Vite-5.0-purple)
 
-Web-based (accessible anywhere)
-No CLI or Alfred integration needed
-Focus on clean, responsive web interface
-Real-time calculation as you type
-🏗️ Technical Architecture
-Frontend Stack
-Framework: React.js or Vue.js for component-based UI
-Styling: Tailwind CSS for rapid, responsive design
-State Management: Zustand or Pinia (lightweight alternatives to Redux/Vuex)
-Build Tool: Vite for fast development and building
-TypeScript: For type safety and better development experience
-Backend/Processing
-Parser Engine: Custom JavaScript parser using libraries like:
-mathjs for mathematical expressions
-date-fns or dayjs for date calculations
-convert-units for unit conversions
-Currency API: Integration with services like:
-Exchange Rates API
-CurrencyAPI
-Fixer.io
-Deployment: Vercel, Netlify, or similar for static hosting
-📋 Core Features Implementation Plan
-Phase 1: Foundation (Weeks 1-3)
-1.1 Basic Calculator Interface
-Features:
-- Clean, minimalist input field
-- Real-time result display
-- Dark/light theme toggle
-- Responsive design for mobile/desktop
-1.2 Mathematical Expression Parser
-Capabilities:
-- Basic arithmetic (+, -, *, /, %)
-- Parentheses support
-- Order of operations
-- Scientific notation
-- Natural language operators ("times", "plus", "minus")
-1.3 Number System Support
-Systems:
-- Decimal (default)
-- Binary (0b prefix)
-- Hexadecimal (0x prefix)
-- Octal (0o prefix)
-Phase 2: Core Conversions (Weeks 4-6)
-2.1 Unit Conversion Engine
-Categories:
-- Length (meters, feet, inches, miles, etc.)
-- Weight (grams, pounds, ounces, etc.)
-- Temperature (Celsius, Fahrenheit, Kelvin)
-- Volume (liters, gallons, cups, etc.)
-- Area (square meters, acres, etc.)
-- Time (seconds, minutes, hours, days)
-2.2 Natural Language Processing
-Keywords support:
-- "in", "to", "as", "convert"
-- "what is", "how much is"
-- Percentage calculations ("% of", "as % of")
-Phase 3: Advanced Features (Weeks 7-9)
-3.1 Currency Conversion
-Features:
-- Real-time exchange rates
-- Major currencies (USD, EUR, GBP, JPY, etc.)
-- Cryptocurrency support (BTC, ETH, etc.)
-- Multi-currency calculations
-- Rate caching for offline use
-3.2 Date and Time Operations
-Capabilities:
-- Date arithmetic ("today + 2 weeks")
-- Time zone conversions
-- Relative date expressions ("next friday")
-- Duration calculations
-3.3 Variables and Memory
-Features:
-- Variable assignment (x = 100)
-- Previous result reference (prev, ans)
-- Sum and average functions
-- Variable persistence in session
-Phase 4: Enhanced Experience (Weeks 10-12)
-4.1 Scientific Functions
-Mathematical functions:
-- Trigonometry (sin, cos, tan)
-- Logarithms (log, ln)
-- Powers and roots (sqrt, cbrt)
-- Constants (pi, e)
-4.2 Advanced UI Features
-Interface improvements:
-- History panel
-- Syntax highlighting
-- Auto-suggestions
-- Error handling with helpful messages
-- Export/import calculations
-🎨 User Interface Design
-Layout Structure
-┌─────────────────────────────────────┐
-│ Header (Logo, Theme Toggle, Help)   │
-├─────────────────────────────────────┤
-│ Input Field (Large, Focused)        │
-├─────────────────────────────────────┤
-│ Result Display (Highlighted)        │
-├─────────────────────────────────────┤
-│ History Panel (Collapsible)         │
-└─────────────────────────────────────┘
-Design Principles
-Minimalist: Clean, distraction-free interface
-Responsive: Works seamlessly on all devices
-Accessible: Proper contrast, keyboard navigation
-Fast: Real-time calculations without delay
-🛠️ Development Roadmap
-Week 1-2: Project Setup
-Initialize project with chosen tech stack
-Set up development environment
-Create basic UI components
-Implement basic calculator functionality
-Week 3-4: Parser Development
-Build mathematical expression parser
-Implement natural language processing
-Add error handling and validation
-Create unit test suite
-Week 5-6: Unit Conversions
-Integrate unit conversion library
-Implement natural language unit parsing
-Add comprehensive unit support
-Test conversion accuracy
-Week 7-8: Currency & Dates
-Integrate currency API
-Implement exchange rate caching
-Add date/time calculation engine
-Handle timezone conversions
-Week 9-10: Variables & Memory
-Implement variable system
-Add memory functions
-Create session persistence
-Build history functionality
-Week 11-12: Polish & Deploy
-UI/UX refinements
-Performance optimization
-Cross-browser testing
-Deployment and documentation
-🚀 Technical Implementation Details
-Parser Architecture
-Copy// Example parser structure
-class NaturalLanguageCalculator {
-  parse(input) {
-    // 1. Tokenize input
-    // 2. Identify calculation type
-    // 3. Extract values and operations
-    // 4. Process through appropriate engine
-    // 5. Return formatted result
-  }
-}
-Key Libraries to Consider
-Math.js: Comprehensive math library
-Convert-units: Unit conversion
-Date-fns: Date manipulation
-Fuse.js: Fuzzy search for natural language
-Monaco Editor: Advanced text input with syntax highlighting
-API Integration Strategy
-Currency: Use multiple providers with fallbacks
-Caching: Store rates locally with timestamp
-Offline: Provide last-known rates when offline
-Rate Limiting: Respect API limits and cache aggressively
-📱 Progressive Web App Features
-PWA Implementation
-Offline Support: Cache calculation engine and last-known rates
-Install Prompt: Allow users to "install" as desktop app
-Fast Loading: Service worker for instant startup
-Cross-Platform: Single codebase for all devices
-🧪 Testing Strategy
-Test Coverage
-Unit Tests: Individual calculation functions
-Integration Tests: Full calculation workflows
-E2E Tests: User interaction scenarios
-Performance Tests: Calculation speed benchmarks
-📊 Success Metrics
-Key Performance Indicators
-Speed: Calculations complete within 100ms
-Accuracy: 99.9% correct results
-Coverage: Support for 50+ unit types
-Usability: Users complete tasks without help
-🔧 Optional Advanced Features
-Future Enhancements
-Graph Plotting: Visual representation of functions
-Equation Solver: Solve for variables
-Custom Units: User-defined unit conversions
-Sharing: Share calculations via URL
-Plugin System: Extensible calculation modules
+## ✨ Features
+
+### 🔢 Mathematical Calculations
+- Basic arithmetic: `2 + 2`, `10 * 5`, `100 / 4`
+- Natural language: `5 plus 3`, `10 times 2`, `20 divided by 4`
+- Advanced functions: `sqrt(144)`, `sin(45)`, `log(100)`
+- Powers: `2^8`, `5 squared`, `3 cubed`
+- Previous result: Use `ans` or `prev` to reference last result
+
+### 📏 Unit Conversions
+- Length: `100 meters to feet`, `5 miles to kilometers`
+- Weight: `10 kg to pounds`, `500 grams to ounces`
+- Temperature: `32 fahrenheit to celsius`, `100 celsius to kelvin`
+- Volume: `5 liters to gallons`, `2 cups to milliliters`
+- Area: `100 square meters to acres`
+- Time: `5 hours to seconds`, `120 minutes to hours`
+
+### 📅 Date Operations
+- Date arithmetic: `today + 2 weeks`, `now + 30 days`
+- Future dates: `today + 3 months`, `now + 1 year`
+- Past dates: `today - 5 days`
+
+### 💯 Percentage Calculations
+- Percentage of value: `20% of 500` → 100
+- Value as percentage: `150 as % of 200` → 75%
+
+### 🔢 Number Systems
+- Binary: `0b1010` → 10
+- Hexadecimal: `0xFF` → 255
+- Octal: `0o77` → 63
+
+### 💾 Variables
+- Store values: `x = 100`
+- Use in calculations: `x * 2`, `x + 50`
+- Multiple variables: `a = 10`, `b = 20`, `a + b`
+
+### 🎨 User Experience
+- ⚡ Real-time calculation as you type
+- 🌓 Dark/light theme support
+- 📜 Calculation history
+- 📱 Responsive design for mobile and desktop
+- ⌨️ Keyboard shortcuts (Esc to clear)
+- 🎯 Example suggestions
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ and npm/yarn/pnpm
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+The app will be available at `http://localhost:3000`
+
+## 📖 Usage Examples
+
+### Basic Math
+```
+2 + 2                → 4
+10 * 5 + 3           → 53
+sqrt(144)            → 12
+2^10                 → 1024
+```
+
+### Natural Language
+```
+5 plus 3             → 8
+10 times 2           → 20
+100 divided by 4     → 25
+5 squared            → 25
+```
+
+### Unit Conversions
+```
+100 meters to feet           → 328.084 feet
+5 kg to pounds              → 11.0231 pounds
+32 fahrenheit to celsius    → 0 celsius
+2 liters to gallons         → 0.528344 gallons
+```
+
+### Date Operations
+```
+today + 2 weeks     → [2 weeks from now]
+now + 30 days       → [30 days from now]
+today - 5 days      → [5 days ago]
+```
+
+### Percentage
+```
+20% of 500          → 100
+150 as % of 200     → 75%
+```
+
+### Variables
+```
+x = 100             → x = 100
+x * 2               → 200
+y = 50              → y = 50
+x + y               → 150
+```
+
+### Number Systems
+```
+0b1010              → 10 (binary)
+0xFF                → 255 (hexadecimal)
+0o77                → 63 (octal)
+```
+
+## 🏗️ Technology Stack
+
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite 5
+- **Styling**: Tailwind CSS 3
+- **State Management**: Zustand
+- **Math Engine**: Math.js
+- **Unit Conversion**: convert-units
+- **Date Handling**: date-fns
+
+## 📁 Project Structure
+
+```
+├── src/
+│   ├── components/        # React components
+│   │   ├── Header.tsx
+│   │   ├── CalculatorInput.tsx
+│   │   ├── ResultDisplay.tsx
+│   │   ├── History.tsx
+│   │   └── Examples.tsx
+│   ├── lib/              # Core logic
+│   │   └── calculator.ts # Calculator engine
+│   ├── store/            # State management
+│   │   └── useCalculatorStore.ts
+│   ├── App.tsx           # Main app component
+│   ├── main.tsx          # Entry point
+│   └── index.css         # Global styles
+├── public/               # Static assets
+├── index.html           # HTML template
+├── package.json         # Dependencies
+├── vite.config.ts       # Vite configuration
+├── tailwind.config.js   # Tailwind configuration
+└── tsconfig.json        # TypeScript configuration
+```
+
+## 🎯 Roadmap
+
+### Phase 2: Advanced Features (Upcoming)
+- [ ] Currency conversion with real-time exchange rates
+- [ ] More date formats and timezone support
+- [ ] Scientific calculator mode
+- [ ] Graph plotting for functions
+- [ ] Export/import calculations
+- [ ] Custom unit definitions
+- [ ] Equation solver
+
+### Phase 3: PWA Features
+- [ ] Offline support
+- [ ] Install as desktop/mobile app
+- [ ] Push notifications for scheduled calculations
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+MIT License - feel free to use this project for personal or commercial purposes.
+
+## 🙏 Acknowledgments
+
+- Inspired by [Numi](https://numi.app/)
+- Built with modern web technologies
+- Icons from Heroicons
+
+---
+
+**Made with ❤️ using React + TypeScript + Vite**
